@@ -2,8 +2,7 @@
 
 A responsive, accessible, and interactive personal portfolio web application built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)**. Developed as the final capstone for the Web Engineering course, this application showcases academic and personal software projects, dynamically integrates live repository data from the GitHub REST API, and demonstrates clean front-end architecture without external frameworks.
 
-🌐 **Live Demo:** [https://pewvv.github.io/202331970-AlanoudHazazi-assignment4/](https://pewvv.github.io/202331970-AlanoudHazazi-assignment4/)
-
+🌐 **Live Demo:** https://web-engineering-kfupm.github.io/202331970-AlanoudHazazi-assignment4/
 ---
 
 ## ✨ Key Features
@@ -47,7 +46,6 @@ No build tools, package managers, or external dependencies are required to run t
 1. **Clone the repository:**
 
       git clone https://github.com/pewvv/202331970-AlanoudHazazi-assignment4.git
-      cd 202331970-AlanoudHazazi-assignment4
 
 2. **Navigate into the project directory:**
 
