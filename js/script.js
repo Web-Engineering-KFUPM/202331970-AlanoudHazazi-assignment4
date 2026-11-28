@@ -199,11 +199,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             submitBtn.disabled = true;
-            btnText.textContent = 'Sending...';
+            btnText.textContent = 'Checking...';
             btnSpinner.classList.remove('hidden-message');
             setTimeout(() => {
                 submitBtn.disabled = false;
-                btnText.textContent = 'Send Message';
+                btnText.textContent = 'Validate Form';
                 btnSpinner.classList.add('hidden-message');
 
                 formAlert.textContent = 'Demo mode: Form validation passed! (No message was sent to a server.)';

@@ -308,6 +308,10 @@ footer {
 body.dark-theme .form-group label {
     color: #e2e8f0;
 }
+body.dark-theme {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
 
 body.dark-theme .about-content,
 body.dark-theme .project-card,
