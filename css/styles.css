@@ -305,8 +305,7 @@ footer {
 }
 
 /* 8. Dark Theme Overrides */
-body.dark-theme {
-    background-color: #0f172a;
+body.dark-theme .form-group label {
     color: #e2e8f0;
 }
 
@@ -343,6 +342,10 @@ body.dark-theme h1,
 body.dark-theme h2,
 body.dark-theme h3 {
     color: #f8fafc !important;
+}
+body.dark-theme .form-group input.invalid,
+body.dark-theme .form-group textarea.invalid {
+    border-color: #ef4444;
 }
 
 .repo-meta {
