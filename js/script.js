@@ -186,8 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 btnText.textContent = 'Send Message';
                 btnSpinner.classList.add('hidden-message');
 
-                formAlert.textContent = 'Thank you! Your message has been sent successfully.';
-                formAlert.className = 'alert alert-success';
+                formAlert.textContent = 'Demo mode: Form validation passed! (No message was sent to a server.)';
+                formAlert.className = 'alert alert-success';    
 
                 contactForm.reset();
             }, 1500);
