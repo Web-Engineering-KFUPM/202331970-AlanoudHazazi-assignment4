@@ -103,7 +103,7 @@ section h2 {
 
 .about-text {
     flex: 1;
-    min-width: 250px;
+    min-width: min(100%, 250px);
     font-size: 1.1rem;
 }
 
@@ -145,7 +145,7 @@ section h2 {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
 }
 
