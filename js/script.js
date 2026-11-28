@@ -228,4 +228,141 @@ document.addEventListener('DOMContentLoaded', () => {
             timerDisplay.textContent = `${minutes}:${seconds}`;
         }, 1000);
     }
+
+    // 6. Interactive Project Case-Study Modal (with Accessible Focus Management)
+    const projectDetailsData = {
+        silvernest: {
+            category: 'Web Development • Oct 2026',
+            title: 'SilverNest',
+            problem: 'Independent seniors and busy family caregivers often struggle to coordinate reliable, non-medical daily errands and companionship.',
+            solution: 'Built a collaborative web platform featuring structured task requests, proximity-based volunteer matching, and real-time status updates for family peace of mind.',
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express'],
+            github: 'https://github.com/pewvv',
+            linkLabel: 'Visit My GitHub Profile →'
+        },
+        clinic: {
+            category: 'Java & Data Structures • Mar 2026',
+            title: 'KFUPM Clinic System 2',
+            problem: 'Managing patient queues, doctor schedules, and urgent medical cases requires fast lookup and strict priority handling.',
+            solution: 'Engineered a Java command-line management system using custom Hash Tables for O(1) patient lookup, AVL Trees for sorted records, and Priority Heaps for urgent cases.',
+            tech: ['Java', 'Hash Tables', 'AVL Trees', 'Priority Heaps', 'Queues'],
+            github: 'https://github.com/pewvv',
+            linkLabel: 'Visit My GitHub Profile →'
+        },
+        guardian: {
+            category: 'AI & Data Validation • May 2026',
+            title: 'Semantic Guardian 3',
+            problem: 'Traditional form validation checks syntax (like empty fields) but misses logical contradictions across survey responses.',
+            solution: 'Combined deterministic rule-based constraints with local LLM semantic reasoning to flag contradictory answers in real time.',
+            tech: ['Python', 'Local LLM', 'Rule Engine', 'JSON Schema'],
+            github: 'https://github.com/pewvv',
+            linkLabel: 'Visit My GitHub Profile →'
+        }
+    };
+
+    const modalOverlay = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modalCategory = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalProblem = document.getElementById('modal-problem');
+    const modalSolution = document.getElementById('modal-solution');
+    const modalTech = document.getElementById('modal-tech');
+    const modalGithubLink = document.getElementById('modal-github-link');
+
+    let previouslyFocusedElement = null;
+
+    function openProjectModal(projectId) {
+        const data = projectDetailsData[projectId];
+        if (!data || !modalOverlay) return;
+
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalProblem.textContent = data.problem;
+        modalSolution.textContent = data.solution;
+        modalGithubLink.href = data.github;
+        modalGithubLink.textContent = data.linkLabel || 'Visit My GitHub Profile →';
+
+        modalTech.textContent = '';
+        data.tech.forEach(item => {
+            const badge = document.createElement('span');
+            badge.className = 'tech-tag';
+            badge.textContent = item;
+            modalTech.appendChild(badge);
+        });
+
+        previouslyFocusedElement = document.activeElement;
+
+        modalOverlay.classList.remove('hidden-message');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+    }
+
+    function closeProjectModal() {
+        if (!modalOverlay) return;
+
+        modalOverlay.classList.add('hidden-message');
+        document.body.style.overflow = '';
+
+        if (previouslyFocusedElement) {
+            previouslyFocusedElement.focus();
+        }
+    }
+
+    if (projectGrid) {
+        projectGrid.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const projectId = card.getAttribute('data-project-id');
+                if (projectId) {
+                    openProjectModal(projectId);
+                }
+            });
+        });
+    }
+
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeProjectModal);
+    }
+
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeProjectModal();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (!modalOverlay || modalOverlay.classList.contains('hidden-message')) {
+            return;
+        }
+
+        if (e.key === 'Escape') {
+            closeProjectModal();
+            return;
+        }
+
+        if (e.key === 'Tab') {
+            const focusableElements = modalOverlay.querySelectorAll(
+                'button:not([disabled]), a[href], input:not([disabled]), ' +
+                'select:not([disabled]), textarea:not([disabled]), ' +
+                '[tabindex]:not([tabindex="-1"])'
+            );
+
+            if (focusableElements.length === 0) {
+                e.preventDefault();
+                return;
+            }
+
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (e.shiftKey && document.activeElement === firstElement) {
+                e.preventDefault();
+                lastElement.focus();
+            } else if (!e.shiftKey && document.activeElement === lastElement) {
+                e.preventDefault();
+                firstElement.focus();
+            }
+        }
+    });
 });

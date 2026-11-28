@@ -46,21 +46,30 @@
     </div>
 
     <div class="project-grid" id="project-grid">
-        <article class="project-card" data-category="web" data-date="2026-10">
-            <h3>SilverNest</h3>
-            <p>SilverNest connects independent seniors and family caregivers with local volunteers for daily, non-medical errands and companionship. The platform enables simple task requests, proximity-based volunteer matching, and real-time updates for family peace of mind.</p>
-        </article>
+                <article class="project-card" data-category="web" data-date="2026-10" data-project-id="silvernest">
+                    <div>
+                        <h3>SilverNest</h3>
+                        <p>SilverNest connects independent seniors and family caregivers with local volunteers for daily, non-medical errands and companionship. The platform enables simple task requests, proximity-based volunteer matching, and real-time updates for family peace of mind.</p>
+                    </div>
+                    <button type="button" class="details-btn">View Case Study →</button>
+                </article>
 
-        <article class="project-card" data-category="java" data-date="2026-03">
-            <h3>KFUPM Clinic System 2</h3>
-            <p>A command-line management application powered by custom data structures in Java to efficiently handle clinic operations.</p>
-        </article>
+                <article class="project-card" data-category="java" data-date="2026-03" data-project-id="clinic">
+                    <div>
+                        <h3>KFUPM Clinic System 2</h3>
+                        <p>A command-line management application powered by custom data structures in Java to efficiently handle clinic operations.</p>
+                    </div>
+                    <button type="button" class="details-btn">View Case Study →</button>
+                </article>
 
-        <article class="project-card" data-category="ai" data-date="2026-05">
-            <h3>Semantic Guardian 3</h3>
-            <p>A system utilizing rule-based constraints and local LLM reasoning to detect inconsistencies and validate survey responses in real-time.</p>
-        </article>
-    </div>
+                <article class="project-card" data-category="ai" data-date="2026-05" data-project-id="guardian">
+                    <div>
+                        <h3>Semantic Guardian 3</h3>
+                        <p>A system utilizing rule-based constraints and local LLM reasoning to detect inconsistencies and validate survey responses in real-time.</p>
+                    </div>
+                    <button type="button" class="details-btn">View Case Study →</button>
+                </article>
+            </div>
     <p id="no-projects-message" class="hidden-message">No matching projects found.</p>
 </section>
 
@@ -105,6 +114,33 @@
             </section>
 
         </main>
+        <!-- Project Case-Study Modal -->
+    <div id="project-modal" class="modal-overlay hidden-message" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button type="button" id="close-modal" class="modal-close" aria-label="Close modal">&times;</button>
+            <span id="modal-category" class="modal-badge">Category</span>
+            <h3 id="modal-title">Project Title</h3>
+
+            <div class="modal-section">
+                <h4>Problem &amp; Objective</h4>
+                <p id="modal-problem"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Key Architecture &amp; Solution</h4>
+                <p id="modal-solution"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Tech Stack</h4>
+                <div id="modal-tech" class="tech-tags"></div>
+            </div>
+
+            <a id="modal-github-link" href="https://github.com/pewvv" target="_blank" rel="noopener noreferrer" class="repo-link">
+                Explore Code on GitHub →
+            </a>
+        </div>
+    </div>
         <footer>
             <p>&copy; 2026 My Web Page. All rights reserved.</p>
             <p>Time spent on portfolio: <span id="visit-timer">00:00</span></p>
