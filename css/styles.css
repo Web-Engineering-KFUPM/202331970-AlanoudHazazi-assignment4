@@ -344,3 +344,26 @@ body.dark-theme h2,
 body.dark-theme h3 {
     color: #f8fafc !important;
 }
+
+.repo-meta {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.repo-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0284c7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.repo-link:hover {
+    text-decoration: underline;
+}
+
+.status-error {
+    color: #ef4444;
+    font-weight: 600;
+}

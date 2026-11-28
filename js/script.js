@@ -71,11 +71,11 @@ document.addEventListener('DOMContentLoaded', () => {
         filterAndSortProjects(); 
     }
 
-    //API Integration: Fetch GitHub Repositories
-    
-     const githubUsername = 'pewvv';
-     const githubContainer = document.getElementById('github-repos');
+// 3. GitHub REST API Integration (Safe DOM Construction)
+    const githubUsername = 'pewvv';
+    const githubContainer = document.getElementById('github-repos');
     const githubStatus = document.getElementById('github-status');
+
     async function fetchGitHubRepos() {
         try {
             const response = await fetch(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`);
@@ -88,32 +88,52 @@ document.addEventListener('DOMContentLoaded', () => {
                 githubStatus.textContent = 'No public repositories found.';
                 return;
             }
+
             githubStatus.classList.add('hidden-message');
+
             repos.forEach(repo => {
                 const card = document.createElement('article');
                 card.className = 'project-card';
 
-                const description = repo.description ? repo.description : 'No description provided for this repository.';
-                const language = repo.language ? repo.language : 'Code';
+                const infoWrapper = document.createElement('div');
 
-                card.innerHTML = `
-                    <h3>${repo.name}</h3>
-                    <p>${description}</p>
-                    <p style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;">
-                        💻 ${language} &nbsp;|&nbsp; ⭐ ${repo.stargazers_count}
-                    </p>
-                    <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" 
-                       style="display: inline-block; margin-top: 10px; color: #0284c7; font-weight: bold; text-decoration: none;">
-                       View on GitHub →
-                    </a>
-                `;
+                const titleEl = document.createElement('h3');
+                titleEl.textContent = repo.name;
+
+                const descEl = document.createElement('p');
+                descEl.textContent = repo.description || 'No description provided for this repository.';
+
+                infoWrapper.appendChild(titleEl);
+                infoWrapper.appendChild(descEl);
+
+                const footerWrapper = document.createElement('div');
+
+                const metaEl = document.createElement('p');
+                metaEl.className = 'repo-meta';
+                const language = repo.language || 'Code';
+                metaEl.textContent = `💻 ${language}  |  ⭐ ${repo.stargazers_count}`;
+
+                const linkEl = document.createElement('a');
+                linkEl.className = 'repo-link';
+                linkEl.textContent = 'View on GitHub →';
+                linkEl.target = '_blank';
+                linkEl.rel = 'noopener noreferrer';
+
+                if (repo.html_url && repo.html_url.startsWith('https://')) {
+                    linkEl.href = repo.html_url;
+                }
+
+                footerWrapper.appendChild(metaEl);
+                footerWrapper.appendChild(linkEl);
+
+                card.appendChild(infoWrapper);
+                card.appendChild(footerWrapper);
                 githubContainer.appendChild(card);
             });
-
         } catch (error) {
             console.error('Failed to fetch GitHub repos:', error);
             githubStatus.textContent = '⚠️ Unable to load GitHub repositories right now. Please try again later.';
-            githubStatus.style.color = '#ef4444';
+            githubStatus.classList.add('status-error');
         }
     }
 
@@ -122,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     
-    // 3. Contact Form Validation & Feedback;
+    // 4. Contact Form Validation & Feedback;
     const contactForm = document.getElementById('contact-form');
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
