@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Web Page</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+      <nav>
+            <ul>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul> 
+            <button id="theme-toggle">🌙 Dark Mode</button>
+        </nav>
+
+        <main>  
+            <section id="about">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <img src="assets/images/profile.jpg" alt="Profile Picture" class="profile-img">
+                    <div class="about-text">
+                        <p>Hello my name is Alanoud! I'm a web developer with a passion for creating interactive and user-friendly websites. I enjoy learning new technologies and improving my skills.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">  
+                <h2>My Projects</h2>
+               <div class="search-container">
+        <input type="text" id="project-search" placeholder="🔍 Search projects by title or keyword...">
+        
+        <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="web">Web Development</option>
+            <option value="java">Java</option>
+            <option value="ai">AI & Data</option>
+        </select>
+
+        <select id="sort-projects">
+            <option value="newest">Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
+        </select>
+    </div>
+
+    <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="web" data-date="2026-10">
+            <h3>SilverNest</h3>
+            <p>SilverNest connects independent seniors and family caregivers with local volunteers for daily, non-medical errands and companionship. The platform enables simple task requests, proximity-based volunteer matching, and real-time updates for family peace of mind.</p>
+        </article>
+
+        <article class="project-card" data-category="java" data-date="2026-03">
+            <h3>KFUPM Clinic System 2</h3>
+            <p>A command-line management application powered by custom data structures in Java to efficiently handle clinic operations.</p>
+        </article>
+
+        <article class="project-card" data-category="ai" data-date="2026-05">
+            <h3>Semantic Guardian 3</h3>
+            <p>A system utilizing rule-based constraints and local LLM reasoning to detect inconsistencies and validate survey responses in real-time.</p>
+        </article>
+    </div>
+    <p id="no-projects-message" class="hidden-message">No matching projects found.</p>
+</section>
+
+        <section id="github-section">
+            <h2>My GitHub Repositories</h2>
+            <p id="github-status">Loading repositories...</p>
+            <div class="project-grid" id="github-repos"></div>
+        </section>
+
+
+        
+
+            <section id="contact">
+                <h2>Contact Me</h2>
+                <p>Feel free to reach out to me!</p>
+
+                <div id="form-alert" class="alert hidden-message"></div>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-text" id="name-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-text" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <span class="error-text" id="message-error"></span>
+                    </div>
+                    <button type="submit" id="submit-btn">
+                        <span id="btn-text">Send Message</span>
+                        <span id="btn-spinner" class="spinner hidden-message"></span>
+                    </button>
+                </form>
+            </section>
+
+        </main>
+        <footer>
+            <p>&copy; 2026 My Web Page. All rights reserved.</p>
+            <p>Time spent on portfolio: <span id="visit-timer">00:00</span></p>
+        </footer>
+        <!-- link JavaScript file-->
+        <script src="js/script.js"></script>
+        
+    </body>
+</html>
